@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="dashboard">
+
+<div class="sidebar card">
+<h3>📍 Live Alerts</h3>
+<div id="alertList"></div>
+</div>
+
+<div class="map-container card">
+<div id="map"></div>
+</div>
+
+</div>
+
+<script>
+var map = L.map('map').setView([13.0827, 80.2707], 12);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+let markers = [];
+let lastCount = 0;
+
+// USER LOCATION
+if (navigator.geolocation) {
+navigator.geolocation.getCurrentPosition(pos => {
+let lat = pos.coords.latitude;
+let lng = pos.coords.longitude;
+
+map.setView([lat, lng], 14);
+
+L.marker([lat, lng]).addTo(map)
+.bindPopup("📍 You are here").openPopup();
+});
+}
+
+// LOAD ALERTS
+function loadAlerts(){
+fetch('/api/alerts')
+.then(res => res.json())
+.then(data => {
+
+if(data.length > lastCount){
+alert("🚨 New Traffic Alert!");
+}
+lastCount = data.length;
+
+markers.forEach(m => map.removeLayer(m));
+markers = [];
+
+let html = "";
+
+data.forEach(a => {
+if(a.lat && a.lng){
+let m = L.marker([a.lat, a.lng]).addTo(map)
+.bindPopup(`<b>${a.title}</b><br>${a.description}`);
+markers.push(m);
+}
+
+html += `<div class="alert-item">
+<b>${a.title}</b><br>
+<small>${a.description}</small>
+</div>`;
+});
+
+document.getElementById("alertList").innerHTML = html;
+});
+}
+
+setInterval(loadAlerts, 10000);
+loadAlerts();
+</script>
+
+{% endblock %}

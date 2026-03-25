@@ -1,0 +1,79 @@
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #0f172a;
+    color: white;
+}
+
+/* Navbar */
+.navbar {
+    background: #020617;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+.navbar a {
+    color: #38bdf8;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+/* Cards */
+.card {
+    background: #1e293b;
+    padding: 20px;
+    margin: 15px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.03);
+}
+
+/* Buttons */
+button {
+    background: linear-gradient(45deg, #38bdf8, #6366f1);
+    border: none;
+    padding: 10px 15px;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+/* Dashboard Layout */
+.dashboard {
+    display: flex;
+    height: 90vh;
+}
+
+.sidebar {
+    width: 30%;
+    overflow-y: auto;
+}
+
+.map-container {
+    width: 70%;
+}
+
+#map {
+    height: 100%;
+    border-radius: 15px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .dashboard {
+        flex-direction: column;
+    }
+    .sidebar, .map-container {
+        width: 100%;
+    }
+}
